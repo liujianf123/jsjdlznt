@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>《计算机导论》教学助手 | 智能伴学 · 轻松入门</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #edf2f7 100%);
+            min-height: 100vh;
+            color: #1a2c3e;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 2rem 4rem;
+        }
+
+        /* 头部区域 */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(46, 125, 230, 0.12);
+            backdrop-filter: blur(2px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1e6fdf;
+            margin-bottom: 1rem;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(46, 125, 230, 0.2);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0b3954, #1f6e8c, #2c8faf);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            color: #2c5368;
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.5;
+            font-weight: 400;
+            background: rgba(255,255,255,0.6);
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+        }
+
+        /* 主 CTA 按钮 */
+        .cta-button-wrapper {
+            text-align: center;
+            margin: 2.5rem 0 1rem;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(105deg, #1f6e8c, #2c8faf);
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 1rem 2.2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 20px -5px rgba(31,110,140,0.4);
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary i {
+            font-size: 1.3rem;
+            transition: transform 0.2s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(105deg, #0e5a72, #1f7a9a);
+            transform: translateY(-3px);
+            box-shadow: 0 18px 28px -8px rgba(31,110,140,0.5);
+        }
+        .btn-primary:hover i {
+            transform: translateX(4px);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 1.5px solid #1f6e8c;
+            color: #1f6e8c;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-secondary:hover {
+            background: #1f6e8c10;
+            border-color: #0e5a72;
+        }
+
+        /* 特性卡片区 */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: center;
+            margin: 2rem 0 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.5rem 1.8rem;
+            width: 240px;
+            text-align: center;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: 0 10px 20px -8px rgba(0, 32, 64, 0.08);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            background: white;
+            border-color: #cfe3ff;
+            box-shadow: 0 20px 30px -12px rgba(30, 111, 223, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #1f6e8c;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #0b3954;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: #3e5a6b;
+            line-height: 1.4;
+        }
+
+        /* 启动智能助手卡片 (替换原空占位) */
+        .assistant-card {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin: 1.5rem 0 2rem;
+            border: 1px solid #e9f0f5;
+            transition: all 0.2s;
+        }
+
+        .card-header {
+            background: #f8fafc;
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid #e2edf2;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .title-icon {
+            background: #e6f4fe;
+            width: 42px;
+            height: 42px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #1f6e8c;
+        }
+
+        .title-text {
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: #144e66;
+        }
+
+        .launch-area {
+            padding: 2rem 2rem 2.5rem;
+            text-align: center;
+            background: linear-gradient(120deg, #ffffff, #fafdff);
+        }
+
+        .assistant-icon {
+            font-size: 3.5rem;
+            color: #1f6e8c;
+            margin-bottom: 0.8rem;
+        }
+
+        .launch-area h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #0b3954;
+            margin-bottom: 0.5rem;
+        }
+
+        .launch-area p {
+            color: #3e5a6b;
+            max-width: 500px;
+            margin: 0.5rem auto 1.5rem;
+        }
+
+        .btn-large {
+            font-size: 1.1rem;
+            padding: 0.9rem 2.2rem;
+        }
+
+        .tips-box {
+            background: #eef3fa;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.8rem;
+            margin-top: 1rem;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            border-left: 5px solid #1f6e8c;
+        }
+
+        .tips-icon {
+            font-size: 1.4rem;
+            color: #1f6e8c;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #5a7b8c;
+            font-size: 0.85rem;
+            border-top: 1px solid #dce5ec;
+            padding-top: 2rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 780px) {
+            .container {
+                padding: 1.2rem;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .features {
+                gap: 1rem;
+            }
+            .feature-card {
+                width: 180px;
+                padding: 1rem;
+            }
+            .btn-primary {
+                font-size: 1rem;
+                padding: 0.8rem 1.5rem;
+            }
+            .launch-area h3 {
+                font-size: 1.3rem;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eef2f6;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bcd0df;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Hero 区域 -->
+    <div class="hero">
+        <div class="badge">
+            <i class="fas fa-robot" style="margin-right: 6px;"></i> AI 赋能 · 全天候导学
+        </div>
+        <h1>📖 《计算机导论》教学助手</h1>
+        <div class="subhead">
+            <i class="fas fa-graduation-cap" style="margin-right: 8px;"></i> 从二进制到人工智能 · 轻松打通计算机基础
+        </div>
+        <!-- 主要 CTA 按钮 - 智能助手链接整合在此 -->
+        <div class="cta-button-wrapper">
+            <a href="https://www.coze.cn/s/Ws4bC0re-ZE/" class="btn-primary" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-comment-dots"></i> 立即体验智能助手
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <p style="font-size: 0.8rem; margin-top: 0.8rem; color: #4d6a7e;">点击打开 AI 伴学伙伴 · 支持电脑/手机端</p>
+        </div>
+    </div>
+
+    <!-- 功能亮点卡片 -->
+    <div class="features">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-question-circle"></i></div>
+            <h3>知识问答</h3>
+            <p>数制转换 · 组成原理 · 操作系统 · 网络协议，教材级精准解答</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-pen-fancy"></i></div>
+            <h3>智能出题</h3>
+            <p>随堂练习 · 章节测验 · 自动批改，薄弱点诊断</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+            <h3>划重点</h3>
+            <p>高频考点 · 复习规划 · 学习路线点拨</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-comments"></i></div>
+            <h3>7x24 伴学</h3>
+            <p>随时提问，温柔耐心，做你的专属计算机私教</p>
+        </div>
+    </div>
+
+    <!-- 智能助手直达卡片 (替换原先空置的 chat-placeholder，布局更合理) -->
+    <div class="assistant-card">
+        <div class="card-header">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="title-icon"><i class="fas fa-chalkboard-user"></i></div>
+                <div class="title-text">✨ 智能导学伙伴</div>
+            </div>
+            <div class="info-note">
+                <i class="fas fa-external-link-alt"></i> 点击跳转 · 无需复杂配置
+            </div>
+        </div>
+        <div class="launch-area">
+            <div class="assistant-icon">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h3>《计算机导论》专属 AI 助教</h3>
+            <p>解答课程疑问、生成练习题、梳理知识框架。完全基于课程知识库，教学级响应。</p>
+            <a href="https://www.coze.cn/s/Ws4bC0re-ZE/" class="btn-primary btn-large" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-comment"></i> 开启对话 &nbsp;→
+            </a>
+            <p style="font-size: 0.75rem; margin-top: 1rem; color: #7090a5;">
+                🌟 推荐使用桌面浏览器获得最佳交互体验，手机端同样顺畅
+            </p>
+        </div>
+    </div>
+
+    <!-- 使用提示（更新说明，匹配跳转方式） -->
+    <div class="tips-box">
+        <div class="tips-icon"><i class="fas fa-info-circle"></i></div>
+        <div class="tips-content">
+            <strong>🤖 教学助手使用说明</strong><br>
+            • 点击上方“立即体验智能助手”或“开启对话”按钮，即可在新页面与 AI 助教交流。<br>
+            • 你可以直接输入问题，例如 “讲一讲冯·诺依曼结构”、“出三道关于二进制转换的选择题”。<br>
+            • 助手基于《计算机导论》课程知识库进行教学回答，不代写作业但会引导思路。<br>
+            • <i class="fas fa-key"></i> 智能体运行于 Coze 平台，无需手动配置令牌，开箱即用。
+        </div>
+    </div>
+
+    <div class="footer">
+        <i class="far fa-copyright"></i> 《计算机导论》教学支持 · AI 伴学工具  |  内容基于课程大纲，辅助而非替代学习
+        <br>
+        <a href="https://www.coze.cn/s/Ws4bC0re-ZE/" target="_blank" rel="noopener noreferrer" style="color: #1f6e8c; text-decoration: none; margin-top: 8px; display: inline-block;">
+            <i class="fas fa-external-link-alt"></i> 智能助手直达链接
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
